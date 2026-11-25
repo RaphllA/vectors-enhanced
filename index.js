@@ -651,6 +651,7 @@ async function getVectorizableContent(contentSettings = null) {
   if (selectedContent.chat.enabled && context.chat) {
         const chatSettings = selectedContent.chat;
         const rules = chatSettings.tag_rules || [];
+        const applyTagsToFirstMessage = chatSettings.apply_tags_to_first_message;
 
         // 使用新的 getMessages 函数获取过滤后的消息
         const messageOptions = {
@@ -664,9 +665,8 @@ async function getVectorizableContent(contentSettings = null) {
 
         messages.forEach(msg => {
             let extractedText;
-            // 检查是否为首楼（index === 0）或用户楼层（msg.is_user === true）
-            if (msg.index === 0 || msg.is_user === true) {
-                // 首楼或用户楼层：使用完整的原始文本，不应用标签提取规则
+            // 用户消息保留全文，角色首楼由设置决定是否提取标签。
+            if (msg.is_user === true || (msg.index === 0 && !applyTagsToFirstMessage)) {
                 extractedText = msg.text;
             } else {
                 // 其他楼层：应用标签提取规则
