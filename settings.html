@@ -1,0 +1,35 @@
+<div id="ve2-launch" class="ve2">
+    <div class="ve2-strip">
+        <button type="button" data-page="sources"><i class="fa-solid fa-layer-group"></i> 向量化增强 <small>2.0</small></button>
+        <label class="ve2-toggle"><input type="checkbox" data-key="master_enabled"> 启用</label>
+    </div>
+    <div class="ve2-strip">
+        <button type="button" data-page="tasks" data-count>任务</button>
+        <button type="button" data-page="hits"><i class="fa-solid fa-magnifying-glass"></i> 本轮命中</button>
+    </div>
+</div>
+<dialog id="ve2-work" class="ve2" aria-label="向量化增强">
+    <header>
+        <strong><i class="fa-solid fa-layer-group"></i> 向量化增强</strong>
+        <span data-chat></span>
+        <label class="ve2-toggle"><input type="checkbox" data-key="master_enabled"> 启用</label>
+        <button type="button" data-action="close" title="关闭" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
+    </header>
+    <nav aria-label="功能">
+        <button data-page="sources"><i class="fa-solid fa-book-open"></i> 选材</button>
+        <button data-page="tasks"><i class="fa-solid fa-layer-group"></i> 任务 <small data-badge></small></button>
+        <button data-page="hits"><i class="fa-solid fa-magnifying-glass"></i> 召回</button>
+        <button data-page="memory"><i class="fa-solid fa-feather-pointed"></i> 总结</button>
+        <button data-page="settings"><i class="fa-solid fa-sliders"></i> 设置</button>
+    </nav>
+    <div class="ve2-view" tabindex="-1"></div>
+    <footer><span role="status" aria-live="polite"></span><button data-action="cancel" hidden>停止</button><div data-actions></div></footer>
+</dialog>
+<dialog id="ve2-confirm" class="ve2" aria-labelledby="ve2-title">
+    <form method="dialog">
+        <h3 id="ve2-title"></h3>
+        <div class="ve2-body"></div>
+        <input type="text" maxlength="160" aria-label="名称" autocomplete="off">
+        <div class="ve2-row"><button type="button" data-dismiss>取消</button><button class="ve2-primary" value="ok">确定</button></div>
+    </form>
+</dialog>
